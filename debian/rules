@@ -1,0 +1,34 @@
+#!/usr/bin/make -f
+
+include /usr/share/openstack-pkg-tools/pkgos.make
+
+%:
+	dh $@ --buildsystem=pybuild --with python3
+
+override_dh_auto_install:
+	pkgos-dh_auto_install
+
+override_dh_clean:
+	rm -f build_support/src/sniff_realtime_lib
+	rm -f src/system_info.h
+	dh_clean -O--buildsystem=python_distutils
+	rm -f prober/foo probe_results.h
+	rm -f build_support/src/sniff_mq_existence
+	rm -f build_support/src/sniff_sem_getvalue
+	rm -f build_support/src/sniff_sem_timedwait
+
+#override_dh_auto_test:
+#ifeq (,$(findstring nocheck, $(DEB_BUILD_OPTIONS)))
+#	set -e && for pyvers in $(PYTHONS) $(PYTHON3S); do \
+#		python$$pyvers setup.py test ; \
+#	done
+#endif
+
+# Commands not to run
+override_dh_installcatalogs:
+override_dh_installemacsen override_dh_installifupdown:
+override_dh_installinfo override_dh_installmenu override_dh_installmime:
+override_dh_installmodules override_dh_installlogcheck:
+override_dh_installpam override_dh_installppp override_dh_installudev override_dh_installwm:
+override_dh_installxfonts override_dh_gconf override_dh_icons override_dh_perl override_dh_usrlocal:
+
